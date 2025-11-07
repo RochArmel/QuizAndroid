@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactif - Programmation Android</title>
+    <!-- Intégration de Tailwind CSS via CDN pour un style rapide et moderne -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Intégration de Canvas Confetti pour les animations de célébration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Styles personnalisés pour les animations et les transitions */
+
+        /* Animation d'apparition en fondu */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Animation de disparition en fondu */
+        .fade-out {
+            animation: fadeOut 0.5s ease-in-out forwards;
+        }
+
+        /* Animation de glissement depuis la droite */
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Keyframes pour l'animation d'apparition */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframes pour l'animation de disparition */
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Keyframes pour l'animation de glissement */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Transition douce pour la barre de progression */
+        #progress {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+
+    <!-- Conteneur principal de l'application -->
+    <div class="container mx-auto p-4 md:p-8 max-w-2xl">
+        <h1 class="text-3xl md:text-5xl font-bold text-center mb-8 text-blue-600 dark:text-blue-400">Quiz sur la Programmation Android</h1>
+
+        <!-- Écran de démarrage : visible au chargement de la page -->
+        <div id="start-screen" class="text-center p-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg fade-in">
+            <h2 class="text-2xl font-semibold mb-4">Testez vos connaissances !</h2>
+            <p class="mb-8">Cliquez sur le bouton ci-dessous pour commencer le quiz.</p>
+            <button id="start-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                Démarrer le Quiz
+            </button>
+        </div>
+
+        <!-- Section du Quiz : initialement cachée -->
+        <div id="quiz-screen" class="hidden fade-in">
+            <div id="question-container" class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+                <!-- Le texte de la question est inséré ici par JavaScript -->
+                <h2 id="question-text" class="text-xl md:text-2xl font-semibold mb-4 min-h-[6rem]"></h2>
+                <!-- Les boutons de réponse sont générés par JavaScript -->
+                <div id="answer-buttons" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Exemple de bouton : <button class="btn">Réponse</button> -->
+                </div>
+                <!-- Section pour afficher les explications après une réponse -->
+                <div id="explanation" class="mt-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hidden fade-in">
+                    <p class="text-sm font-bold text-gray-700 dark:text-gray-300" id="short-explanation"></p>
+                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400" id="long-explanation"></p>
+                </div>
+                <!-- Barre de progression et bouton "Suivant" -->
+                <div class="flex justify-between items-center mt-6">
+                    <div class="w-full h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                        <div id="progress" class="h-full bg-green-500" style="width: 0%;"></div>
+                    </div>
+                    <button id="next-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full ml-4 transition duration-300 transform hover:scale-105 hidden">
+                        Suivant
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran des résultats : initialement caché -->
+        <div id="result-screen" class="text-center p-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg hidden fade-in">
+            <!-- Le canvas est utilisé pour l'animation de confettis -->
+            <canvas id="confetti-canvas" class="absolute top-0 left-0 w-full h-full z-0"></canvas>
+            <div class="relative z-10">
+                <h2 class="text-2xl font-semibold mb-4">Quiz Terminé !</h2>
+                <!-- Le score final est affiché ici -->
+                <p id="score-text" class="text-3xl font-bold mb-4 text-green-500"></p>
+                <!-- Un message personnalisé en fonction du score -->
+                <p id="result-message" class="text-xl mb-8"></p>
+                <button id="restart-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                    Recommencer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lien vers le fichier JavaScript qui gère la logique du quiz -->
+    <script src="script.js"></script>
+</body>
+</html>
